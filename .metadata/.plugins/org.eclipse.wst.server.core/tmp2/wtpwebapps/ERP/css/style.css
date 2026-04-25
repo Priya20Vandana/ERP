@@ -1,0 +1,244 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Body: pink-left to purple-right gradient ── */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #d946a8 0%, #a855f7 40%, #7c3aed 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Diagonal background slabs (explicit divs for precise control) ── */
+.bg-slab {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.slab1 {
+    top: -80px;
+    height: 58%;
+    background: rgba(75, 25, 170, 0.60);
+    transform: rotate(-5deg);
+    border-radius: 0 0 40px 40px;
+}
+
+.slab2 {
+    top: -80px;
+    height: 50%;
+    background: rgba(95, 40, 190, 0.45);
+    transform: rotate(-2.5deg);
+    border-radius: 0 0 40px 40px;
+}
+
+/* ── Logo icon top-left ── */
+.logo-icon {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 46px;
+    height: 46px;
+    background: #1a1730;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    color: #a78bfa;
+    font-size: 1rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+
+/* ── Wrapper: two cards side by side ── */
+.wrapper {
+    display: flex;
+    gap: 28px;
+    z-index: 1;
+    position: relative;
+
+    align-items: stretch;   /* ✅ IMPORTANT CHANGE */
+
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 20px;
+}
+
+/* ── Card ── */
+.container {
+    width: 280px;
+    background: #1a1730;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-4px);
+}
+
+.container.hidden {
+    display: none;
+}
+
+/* ── SVG wavy top ── */
+.card-wave {
+    width: 100%;
+    line-height: 0;
+    display: block;
+}
+
+.card-wave svg {
+    width: 100%;
+    height: 75px;
+    display: block;
+}
+
+/* ── Card inner content ── */
+.card-content {
+    padding: 22px 26px 28px;
+}
+
+/* ── Heading ── */
+h2 {
+    color: #ffffff;
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 24px;
+}
+
+/* ── Inputs: transparent, bottom-line only ── */
+input {
+    width: 100%;
+    display: block;
+    padding: 9px 0;
+    margin: 0 0 18px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.25s, color 0.25s;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+input:focus {
+    border-bottom-color: #a78bfa;
+    color: #ffffff;
+}
+
+/* ── Forgot password ── */
+.forgot-link {
+    display: block;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.73rem;
+    text-decoration: underline;
+    margin: 2px 0 22px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: #c4b5fd;
+}
+
+/* ── Button: rounded pill, left-aligned ── */
+button {
+    display: block;          /* change from inline-block */
+    width: 100%;             /* make same width as input */
+    padding: 12px 0;         /* remove side padding imbalance */
+    margin: 0 0 20px 0;
+
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+
+    box-shadow: 0 6px 22px rgba(124, 58, 237, 0.55);
+    transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #6d28d9, #7c3aed);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.65);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ── Terms text ── */
+.terms-text {
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 0.7rem;
+    text-align: center;
+    line-height: 1.7;
+    margin: 6px 0 18px;
+}
+
+.terms-text a {
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: underline;
+}
+
+/* ── Switch link ── */
+.switch-text {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.73rem;
+}
+
+.switch-text a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.switch-text a:hover {
+    color: #c4b5fd;
+}
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* ── Mobile: stack cards ── */
+@media (max-width: 620px) {
+    .wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+}

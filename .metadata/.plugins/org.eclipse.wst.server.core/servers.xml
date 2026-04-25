@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<servers>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/Tomcat v9.0 Server at localhost-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost" name="Tomcat v9.0 Server at localhost" runtime-id="Apache Tomcat v9.0" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="1">
+    <list key="modules" value0="IIOEMS::org.eclipse.jst.jee.server:IIOEMS::jst.web::4.0"/>
+  </server>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/Tomcat v9.0 Server at localhost (2)-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost (2)" name="Tomcat v9.0 Server at localhost (2)" runtime-id="Apache Tomcat v9.0" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="1">
+    <list key="modules" value0="scrapbooks::org.eclipse.jst.jee.server:scrapbooks::jst.web::4.0" value1="Practice::org.eclipse.jst.jee.server:Practice::jst.web::4.0" value2="Assignments::org.eclipse.jst.jee.server:Assignments::jst.web::4.0" value3="JDBC Demo::org.eclipse.jst.jee.server:JDBC Demo::jst.web::4.0" value4="Demo::org.eclipse.jst.jee.server:Demo::jst.web::4.0" value5="ERP::org.eclipse.jst.jee.server:ERP::jst.web::4.0" value6="IIOEMS::org.eclipse.jst.jee.server:IIOEMS::jst.web::4.0"/>
+  </server>
+  <server auto-publish-setting="2" auto-publish-time="1" configuration-id="/Servers/Tomcat v9.0 Server at localhost (3)-config" deployDir="wtpwebapps" hostname="localhost" id="Tomcat v9.0 Server at localhost (3)" name="Tomcat v9.0 Server at localhost (3)" runtime-id="Apache Tomcat v9.0" server-type="org.eclipse.jst.server.tomcat.90" server-type-id="org.eclipse.jst.server.tomcat.90" start-timeout="45" stop-timeout="15" testEnvironment="true" timestamp="1">
+    <list key="modules" value0="scrapbooks::org.eclipse.jst.jee.server:scrapbooks::jst.web::4.0" value1="Practice::org.eclipse.jst.jee.server:Practice::jst.web::4.0" value2="Assignments::org.eclipse.jst.jee.server:Assignments::jst.web::4.0" value3="JDBC Demo::org.eclipse.jst.jee.server:JDBC Demo::jst.web::4.0" value4="Demo::org.eclipse.jst.jee.server:Demo::jst.web::4.0" value5="ERP::org.eclipse.jst.jee.server:ERP::jst.web::4.0" value6="IIOEMS::org.eclipse.jst.jee.server:IIOEMS::jst.web::3.1"/>
+  </server>
+</servers>

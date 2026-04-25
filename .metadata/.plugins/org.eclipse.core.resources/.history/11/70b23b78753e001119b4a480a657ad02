@@ -1,0 +1,80 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+ <!-- Connecting CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- LOGIN CARD -->
+  <div class="container" id="login-card">
+    <div class="card-wave"></div>
+    <div class="card-content">
+
+      <h2>Hello there,<br>welcome back</h2>
+
+      <form action="LoginServlet" method="post">
+
+        <input type="text" name="email" placeholder="E-mail" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+
+        <a href="#" class="forgot-link">Forgot your Password ?</a>
+
+        <button type="submit">Sign In</button>
+
+      </form>
+
+      <p class="switch-text">New here ? <a href="#" onclick="showSignup()">Sign Up instead</a></p>
+
+    </div>
+  </div>
+
+  <!-- SIGNUP CARD -->
+  <div class="container hidden" id="signup-card">
+    <div class="card-wave"></div>
+    <div class="card-content">
+
+      <h2>Get on Board</h2>
+
+      <form action="RegisterServlet" method="post">
+
+        <input type="text" name="name" placeholder="Name" required><br>
+        <input type="text" name="email" placeholder="E-mail" required><br>
+        <input type="password" name="password" placeholder="Enter Password" required><br>
+        <input type="password" name="confirmPassword" placeholder="Confirm Password" required><br>
+
+        <p class="terms-text">
+          By creating an account, you agree to the<br>
+          <a href="#">Terms and Use</a> and <a href="#">Privacy Policy</a>
+        </p>
+
+        <button type="submit">Sign Up</button>
+
+      </form>
+
+      <p class="switch-text"><a href="#" onclick="showLogin()">I am already a member</a></p>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSignup() {
+    document.getElementById('login-card').classList.add('hidden');
+    document.getElementById('signup-card').classList.remove('hidden');
+  }
+  function showLogin() {
+    document.getElementById('signup-card').classList.add('hidden');
+    document.getElementById('login-card').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>

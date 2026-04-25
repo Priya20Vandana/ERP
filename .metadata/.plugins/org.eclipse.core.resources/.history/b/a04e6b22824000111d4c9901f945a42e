@@ -1,0 +1,30 @@
+package com.erp.servlet;
+
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+
+import com.erp.dao.AdminApplicationDAO;
+
+@WebServlet("/manageApplications")
+public class ViewAdminApplicationsServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+
+        // Security check
+        if (!"ADMIN".equals(session.getAttribute("role"))) {
+            res.sendRedirect("login.jsp");
+            return;
+        }
+
+        req.setAttribute("applications",
+                AdminApplicationDAO.getAllApplications());
+
+        RequestDispatcher rd = req.getRequestDispatcher("manageApplications.jsp");
+        rd.forward(req, res);
+    }
+}

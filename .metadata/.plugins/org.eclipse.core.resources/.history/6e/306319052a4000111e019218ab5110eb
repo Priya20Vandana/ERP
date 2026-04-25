@@ -1,0 +1,44 @@
+package com.erp.servlet;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+import com.erp.dao.ExamDAO;
+
+@WebServlet("/submitExam")
+public class SubmitExamServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+        int attemptId = (int) session.getAttribute("attemptId");
+
+        List<Map<String, Object>> questions = ExamDAO.getQuestions(1);
+
+        for (Map<String, Object> q : questions) {
+
+            int qid = (int) q.get("id");
+            String ans = req.getParameter("q" + qid);
+
+            if (ans != null) {
+                int optionId = Integer.parseInt(ans);
+                ExamDAO.saveAnswer(attemptId, qid, optionId);
+            }
+        }
+
+        ExamDAO.submitAttempt(attemptId);
+
+        int score = ExamDAO.calculateScore(attemptId);
+
+        res.sendRedirect("result.jsp?score=" + score);
+    }
+}

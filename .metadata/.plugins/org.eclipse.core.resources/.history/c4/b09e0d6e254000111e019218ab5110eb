@@ -1,0 +1,112 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.sql.*, com.erp.util.DBConnection" %>
+<%@ page session="true" %>
+
+<%
+if (session.getAttribute("email") == null) {
+    response.sendRedirect("login.jsp");
+}
+
+String email = (String) session.getAttribute("email");
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Applications</title>
+
+<style>
+body {
+    font-family: Poppins;
+    background: #f4f5f7;
+}
+
+.container {
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Status colors */
+.status {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+}
+
+.applied { background: #6c757d; }
+.shortlisted { background: #007bff; }
+.rejected { background: #dc3545; }
+.selected { background: #28a745; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>My Applications</h2>
+
+<%
+try {
+    Connection con = DBConnection.getConnection();
+
+    String sql = "SELECT a.status, i.role, c.company_name " +
+                 "FROM applications a " +
+                 "JOIN internships i ON a.internship_id=i.internship_id " +
+                 "JOIN companies c ON i.company_id=c.company_id " +
+                 "JOIN students s ON a.student_id=s.student_id " +
+                 "JOIN users u ON s.user_id=u.user_id " +
+                 "WHERE u.email=?";
+
+    PreparedStatement ps = con.prepareStatement(sql);
+    ps.setString(1, email);
+
+    ResultSet rs = ps.executeQuery();
+
+    boolean hasData = false;
+
+    while (rs.next()) {
+        hasData = true;
+        String status = rs.getString("status").toLowerCase();
+%>
+
+<div class="card">
+    <div>
+        <h3><%= rs.getString("company_name") %></h3>
+        <p><%= rs.getString("role") %></p>
+    </div>
+
+    <div class="status <%= status %>">
+        <%= rs.getString("status") %>
+    </div>
+</div>
+
+<%
+    }
+
+    if (!hasData) {
+%>
+        <p>You have not applied to any internships yet.</p>
+<%
+    }
+
+} catch (Exception e) {
+    e.printStackTrace();
+}
+%>
+
+</div>
+
+</body>
+</html>

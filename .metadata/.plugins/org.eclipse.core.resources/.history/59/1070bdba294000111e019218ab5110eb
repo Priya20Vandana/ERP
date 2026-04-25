@@ -1,0 +1,49 @@
+package com.erp.servlet;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import java.io.IOException;
+
+import com.erp.dao.ExamDAO;
+@WebServlet("/startExam")
+public class StartExamServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+        String email = (String) session.getAttribute("email");
+
+        int examId = 1;
+
+        try {
+        	PreparedStatement check = con.prepareStatement(
+        		    "SELECT * FROM exam_attempts WHERE user_id=? AND exam_id=?"
+        		);
+
+        		check.setInt(1, userId);
+        		check.setInt(2, examId);
+
+        		ResultSet rs2 = check.executeQuery();
+
+        		if (rs2.next()) {
+        		    res.sendRedirect("dashboard.jsp?msg=alreadyAttempted");
+        		    return;
+        		}
+            int userId = ExamDAO.getUserId(email);
+            int attemptId = ExamDAO.createAttempt(userId, examId);
+
+            session.setAttribute("attemptId", attemptId);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        res.sendRedirect("exam?examId=1");
+    }
+}
