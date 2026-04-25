@@ -1,0 +1,25 @@
+package com.erp.servlet;
+
+import com.erp.dao.CompanyDAO;
+
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet("/addCompany")
+public class AddCompanyServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        String name = req.getParameter("company_name");
+        String location = req.getParameter("location");
+        double cgpa = Double.parseDouble(req.getParameter("cgpa"));
+
+        // ✅ Call DAO (NO DB CODE HERE)
+        CompanyDAO.addCompany(name, location, cgpa);
+
+        res.sendRedirect("addCompany.jsp?msg=success");
+    }
+}

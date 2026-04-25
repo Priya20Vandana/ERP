@@ -1,0 +1,33 @@
+package com.erp.servlet;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+import java.io.IOException;
+
+import com.erp.dao.StudentDAO;
+
+@WebServlet("/updateProfile")
+public class UpdateProfileServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+
+        String email = (String) session.getAttribute("email");
+
+        String course = req.getParameter("course");
+        double cgpa = Double.parseDouble(req.getParameter("cgpa"));
+        String phone = req.getParameter("phone");
+
+        try {
+            StudentDAO.updateProfile(email, course, cgpa, phone);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        res.sendRedirect("studentDashboard.jsp?msg=profileUpdated");
+    }
+}

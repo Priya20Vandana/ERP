@@ -1,0 +1,33 @@
+package com.erp.servlet;
+
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+
+import com.erp.dao.ReportDAO;
+
+@WebServlet("/reports")
+public class ReportServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+
+        // Admin security check
+        if (!"ADMIN".equals(session.getAttribute("role"))) {
+            res.sendRedirect("login.jsp");
+            return;
+        }
+
+        req.setAttribute("selectedStudents",
+                ReportDAO.getSelectedStudents());
+
+        req.setAttribute("applicationCounts",
+                ReportDAO.getApplicationCount());
+
+        RequestDispatcher rd = req.getRequestDispatcher("reports.jsp");
+        rd.forward(req, res);
+    }
+}

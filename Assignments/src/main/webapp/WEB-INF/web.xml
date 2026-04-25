@@ -1,0 +1,13 @@
+<web-app>
+
+<servlet>
+    <servlet-name>CustomerServlet</servlet-name>
+    <servlet-class>jdbcDemo.CustomerServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CustomerServlet</servlet-name>
+    <url-pattern>/CustomerServlet</url-pattern>
+</servlet-mapping>
+
+</web-app>

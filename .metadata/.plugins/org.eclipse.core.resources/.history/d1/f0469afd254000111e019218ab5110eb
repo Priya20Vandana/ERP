@@ -1,0 +1,130 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.sql.*, com.erp.util.DBConnection" %>
+<%@ page session="true" %>
+
+<%
+if (session.getAttribute("email") == null || 
+    !"ADMIN".equals(session.getAttribute("role"))) {
+    response.sendRedirect("login.jsp");
+}
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reports</title>
+
+<style>
+body {
+    font-family: Poppins;
+    background: #f4f5f7;
+}
+
+.container {
+    padding: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 30px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #7b2ff7;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📊 Reports</h2>
+
+<!-- Report 1 -->
+<h3>Students Selected per Company</h3>
+
+<table>
+<tr>
+    <th>Company</th>
+    <th>Student Name</th>
+</tr>
+
+<%
+try {
+    Connection con = DBConnection.getConnection();
+
+    String sql1 = "SELECT c.company_name, u.name " +
+                  "FROM applications a " +
+                  "JOIN students s ON a.student_id=s.student_id " +
+                  "JOIN users u ON s.user_id=u.user_id " +
+                  "JOIN internships i ON a.internship_id=i.internship_id " +
+                  "JOIN companies c ON i.company_id=c.company_id " +
+                  "WHERE a.status='SELECTED'";
+
+    PreparedStatement ps1 = con.prepareStatement(sql1);
+    ResultSet rs1 = ps1.executeQuery();
+
+    while (rs1.next()) {
+%>
+
+<tr>
+    <td><%= rs1.getString("company_name") %></td>
+    <td><%= rs1.getString("name") %></td>
+</tr>
+
+<%
+    }
+%>
+</table>
+
+<!-- Report 2 -->
+<h3>Internship-wise Application Count</h3>
+
+<table>
+<tr>
+    <th>Internship Role</th>
+    <th>Applications</th>
+</tr>
+
+<%
+    String sql2 = "SELECT i.role, COUNT(a.application_id) AS total " +
+                  "FROM internships i " +
+                  "LEFT JOIN applications a ON i.internship_id=a.internship_id " +
+                  "GROUP BY i.role";
+
+    PreparedStatement ps2 = con.prepareStatement(sql2);
+    ResultSet rs2 = ps2.executeQuery();
+
+    while (rs2.next()) {
+%>
+
+<tr>
+    <td><%= rs2.getString("role") %></td>
+    <td><%= rs2.getInt("total") %></td>
+</tr>
+
+<%
+    }
+
+} catch (Exception e) {
+    e.printStackTrace();
+}
+%>
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+package com.erp.servlet;
+
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+import java.sql.*;
+
+import com.erp.dao.InternshipDAO;
+import com.erp.util.DBConnection;
+
+@WebServlet("/viewInternships")
+public class ViewInternshipsServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+        String email = (String) session.getAttribute("email");
+
+        try {
+            Connection con = DBConnection.getConnection();
+
+            // get student cgpa
+            PreparedStatement ps = con.prepareStatement(
+                "SELECT s.cgpa FROM students s JOIN users u ON s.user_id=u.user_id WHERE u.email=?"
+            );
+            ps.setString(1, email);
+
+            ResultSet rs = ps.executeQuery();
+
+            double cgpa = 0;
+            if (rs.next()) {
+                cgpa = rs.getDouble("cgpa");
+            }
+
+            // fetch internships
+            req.setAttribute("internships", InternshipDAO.getInternships(cgpa));
+
+            RequestDispatcher rd = req.getRequestDispatcher("viewInternships.jsp");
+            rd.forward(req, res);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

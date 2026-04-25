@@ -1,0 +1,116 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5efe6;
+}
+
+.layout {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #fff;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.menu p, .settings p {
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.menu .active {
+    background: #ffe7b3;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.topbar input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+/* COURSES */
+.courses {
+    display: flex;
+    gap: 20px;
+}
+
+.course-card {
+    padding: 20px;
+    border-radius: 20px;
+    width: 200px;
+    color: #333;
+}
+
+.purple { background: #e5d4ff; }
+.orange { background: #ffe0cc; }
+.blue { background: #d6f0ff; }
+
+.progress {
+    height: 6px;
+    background: #ddd;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.progress div {
+    height: 100%;
+    background: #6c5ce7;
+    border-radius: 10px;
+}
+
+/* BOTTOM */
+.bottom {
+    display: flex;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+.categories, .mentors {
+    background: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    flex: 1;
+}
+
+.mentor {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+button {
+    background: orange;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* RIGHT PANEL */
+.right {
+    width: 200px;
+    background: #fff3cc;
+    padding: 20px;
+}
